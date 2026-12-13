@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nitro Energy Drink
+
+A responsive landing website for the Nitro energy drink brand, built with Next.js, Tailwind CSS, GSAP and Three.js.
+
+## Features
+
+- **3D hero slider**: five can flavours loaded from `.glb` models, with a spin animation when the flavour changes
+- **GSAP animations**: page entrance, text reveal, menu fade and can drop effects
+- **Responsive layout**: separate views for mobile or portrait tablet, and landscape desktop
+- **Active navigation**: the current page is highlighted in the header
+- **Shop page**: product showcase with names and prices
+- **About page**: brand story visual
+- **Custom 404 page**: shown for any route that does not exist
+
+## Tech Stack
+
+| Tool | Used for |
+|---|---|
+| Next.js (App Router) | Framework and routing |
+| React | UI components |
+| Tailwind CSS v4 | Styling |
+| GSAP and `@gsap/react` | Animations |
+| Three.js and React Three Fiber | 3D can models |
+| React Icons | Social and arrow icons |
 
 ## Getting Started
 
-First, run the development server:
+### Requirements
+
+- Node.js 20.9 or newer
+- npm
+
+### Install and run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Page | Status |
+|---|---|---|
+| `/` | Home | Done |
+| `/shop` | Shop | Done |
+| `/about` | About | Done |
+| `/gallery` | Gallery | Coming soon |
+| `/contact` | Contact | Coming soon |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+├── layout.js
+├── page.js
+├── not-found.js
+├── globals.css
+├── about/page.js
+└── shop/page.js
+components/
+├── header/        Header, Menu, NavLink
+├── homePage/      HeroSection, HeroBottom, Can3D
+├── aboutPage/     AboutSection, AboutImage, AboutCan, AboutLine
+├── shopPage/      ShopSection, CanCard
+└── notFound/      NotFoundSection
+public/
+├── images/        Can and player images
+├── models/        3D can models (.glb)
+└── logo/          logo.svg
+```
 
-## Deploy on Vercel
+## Responsive Breakpoint
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A custom `wide` variant in `globals.css` controls the desktop layout:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```css
+@custom-variant wide (@media (min-width: 768px) and (orientation: landscape));
+```
+
+Screens at least 768px wide **and** in landscape get the desktop view. Everything else gets the mobile view.
+
+## Customisation
+
+| What | Where |
+|---|---|
+| Hero flavours (colour, text, model) | `flavours` in `HeroSection.jsx` |
+| Shop products and prices | `products` in `ShopSection.jsx` |
+| Menu links | `navLinks` in `Menu.jsx` |
